@@ -5,9 +5,10 @@ Satu halaman acara yang seluruh isinya diatur dari **satu file: `config.json`**.
 ## Isi paket
 ```
 arena-event/
-├── index.html     # halaman (jangan diubah kecuali ingin mengganti desain)
+├── index.html     # halaman (cukup ganti baris og: untuk pratinjau link)
 ├── arena.js       # logika: countdown, mode arsip, validasi data
 ├── config.json    # DATA ACARAMU: ubah file ini saja
+├── og-arena.png   # contoh gambar pratinjau link (ganti dengan milikmu)
 └── contoh/        # contoh config lain (turnamen, webinar)
 ```
 
@@ -59,6 +60,13 @@ Pratinjau cepat:
 **Netlify Drop:** seret folder ini ke [app.netlify.com/drop](https://app.netlify.com/drop).
 
 Setiap kali `config.json` diubah dan diunggah ulang, halaman ikut berubah.
+
+## Gambar pratinjau link
+Saat link acara dibagikan ke WhatsApp, LinkedIn, atau Instagram, aplikasi itu membaca baris `og:` di bagian atas `index.html`, **bukan** `config.json`. Jadi sebelum menyebar link:
+
+1. Siapkan gambar 1200×630 piksel (poster acara yang dipotong melebar juga bisa), simpan di folder ini, misalnya `og-acara.png`.
+2. Buka `index.html`, cari baris `og:title`, `og:description`, dan `og:image`, lalu ganti isinya dengan judul acara, satu kalimat ajakan, dan **alamat lengkap** gambarnya, misalnya `https://<akun>.github.io/<repo>/og-acara.png`.
+3. Setelah tayang, cek di [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). WhatsApp kadang masih memakai pratinjau lama untuk chat yang sudah pernah memuat link itu.
 
 ## Lisensi
 Boleh dipakai untuk acara sendiri maupun acara klien (komersial). Tidak boleh dijual ulang atau dibagikan ulang sebagai template.

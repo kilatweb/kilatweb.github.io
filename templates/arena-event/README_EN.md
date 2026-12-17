@@ -5,9 +5,10 @@ A single event page driven entirely by **one file: `config.json`**. No HTML edit
 ## What's inside
 ```
 arena-event/
-├── index.html     # the page (leave as is unless you want to restyle it)
+├── index.html     # the page (only edit the og: lines for link previews)
 ├── arena.js       # logic: countdown, archive mode, data validation
 ├── config.json    # YOUR EVENT DATA: edit this file only
+├── og-arena.png   # sample link preview image (replace with yours)
 └── contoh/        # extra sample configs (tournament, webinar)
 ```
 
@@ -45,6 +46,13 @@ Open `http://localhost:8000`. Preview states: `?preview=closed`, `?preview=archi
 - **GitHub Pages:** public repo → upload this folder → Settings → Pages → `main` / `(root)`.
 - **Vercel:** import the repo → preset `Other` → Deploy.
 - **Netlify Drop:** drag the folder onto app.netlify.com/drop.
+
+## Link preview image
+When your event link is shared on WhatsApp, LinkedIn or Instagram, those apps read the `og:` lines at the top of `index.html`, **not** `config.json`. Before you share the link:
+
+1. Prepare a 1200×630 px image (a widened crop of your poster works), save it in this folder, e.g. `og-event.png`.
+2. Open `index.html`, find the `og:title`, `og:description` and `og:image` lines, and replace them with your event title, a one-line pitch, and the **full URL** of the image, e.g. `https://<user>.github.io/<repo>/og-event.png`.
+3. Once live, check it with [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). WhatsApp may keep showing an old preview in chats that already loaded the link.
 
 ## License
 Standard commercial license: use it for your own events and for client events. Reselling or redistributing the template itself is not permitted.
