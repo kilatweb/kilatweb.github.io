@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memuat acara…</title>
+  <meta name="description" content="Halaman resmi acara.">
+  <meta name="theme-color" content="#0B0D12">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aksen: #2563EB;
+      --di-aksen: #FFFFFF;
+      --malam: #0B0D12;
+      --panggung: #12151D;
+      --garis: #252A36;
+      --teks: #EEF0F4;
+      --redup: #9AA1B0;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+      --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+    body {
+      margin: 0; background: var(--malam); color: var(--teks);
+      font: 400 1rem/1.6 var(--display); font-stretch: 100%;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .wadah { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+    /* Navbar */
+    .nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--malam) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--garis); }
+    .nav .wadah { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 60px; }
+    .merek { font-weight: 800; font-stretch: 112%; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .merek::before { content: ""; display: inline-block; width: .6em; height: .6em; margin-right: .5em; background: var(--aksen); transform: skewX(-14deg); }
+
+    /* Tombol */
+    .tombol {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 48px; padding: .8rem 1.4rem; border: 0; border-radius: 6px;
+      background: var(--aksen); color: var(--di-aksen); font: 700 1rem/1 var(--display); font-stretch: 108%;
+      text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease), filter 160ms var(--ease);
+    }
+    .tombol:hover { filter: brightness(1.12); }
+    .tombol:active { transform: scale(.97); }
+    .tombol:focus-visible, summary:focus-visible { outline: 3px solid var(--teks); outline-offset: 3px; }
+    .tombol[aria-disabled="true"] { background: var(--garis); color: var(--redup); cursor: not-allowed; filter: none; transform: none; }
+    .tombol.kecil { min-height: 40px; padding: .55rem 1rem; font-size: .9rem; }
+    .tombol .panah { transition: transform 160ms var(--ease); }
+    .tombol:hover .panah { transform: translateX(3px); }
+
+    /* Hero */
+    .hero { position: relative; padding: clamp(3rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); overflow: hidden; }
+    .hero::before { /* garis lapangan */
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+      background-image: linear-gradient(var(--garis) 1px, transparent 1px), linear-gradient(90deg, var(--garis) 1px, transparent 1px);
+      background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 80% at 80% 10%, #000 10%, transparent 70%);
+    }
+    .hero::after { /* sorot panggung */
+      content: ""; position: absolute; width: 60vmax; height: 60vmax; right: -20vmax; top: -30vmax; pointer-events: none;
+      background: radial-gradient(circle, color-mix(in srgb, var(--aksen) 32%, transparent), transparent 62%);
+    }
+    .hero .wadah { position: relative; z-index: 1; }
+    .label-status { display: inline-flex; align-items: center; gap: .55rem; font: 600 .8rem/1 var(--mono); color: var(--redup); letter-spacing: .02em; }
+    .label-status i { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 0 4px rgba(34, 197, 94, .18); animation: denyut 1.8s var(--ease) infinite; }
+    .label-status.tutup i { background: #F59E0B; box-shadow: 0 0 0 4px rgba(245, 158, 11, .18); animation: none; }
+    @keyframes denyut { 50% { opacity: .35; } }
+    h1 {
+      margin: 1.2rem 0 1rem; max-width: 15ch;
+      font-weight: 900; font-stretch: 118%; line-height: .95; letter-spacing: -.035em;
+      font-size: clamp(2.5rem, 7.4vw, 5.8rem); overflow-wrap: anywhere; text-wrap: balance;
+    }
+    .tagline { margin: 0 0 2.4rem; max-width: 46ch; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--redup); text-wrap: pretty; }
+
+    /* Papan skor countdown */
+    .papan { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); margin-bottom: 2.4rem; }
+    .angka { display: grid; gap: .35rem; }
+    .angka b {
+      display: block; min-width: 2ch; font: 600 clamp(2.4rem, 6vw, 4.2rem)/1 var(--mono);
+      font-variant-numeric: tabular-nums; letter-spacing: -.04em;
+    }
+    .angka b.tik { animation: tik 320ms var(--ease); }
+    @keyframes tik { from { opacity: .25; transform: translateY(-6px); } }
+    .angka span { font: 600 .72rem/1 var(--mono); color: var(--redup); }
+    .pemisah { font: 600 clamp(2rem, 5vw, 3.4rem)/1.1 var(--mono); color: var(--aksen); align-self: flex-start; }
+    .tenggat { margin: -1.2rem 0 2.2rem; font: 500 .85rem/1.5 var(--mono); color: var(--redup); }
+    .papan.selesai { font: 700 clamp(1.4rem, 3vw, 2rem)/1.2 var(--display); font-stretch: 110%; color: var(--teks); }
+
+    /* Bagian */
+    section { padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--garis); }
+    h2 { margin: 0 0 2.2rem; font-weight: 800; font-stretch: 112%; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+    .dua-kolom { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(1.5rem, 5vw, 4rem); }
+
+    .sorotan { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .sorotan li {
+      counter-increment: s; display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; align-items: baseline;
+      padding: 1.25rem 0; border-bottom: 1px solid var(--garis);
+      font-weight: 700; font-stretch: 106%; font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.25; overflow-wrap: anywhere;
+    }
+    .sorotan li:first-child { padding-top: 0; }
+    .sorotan li::before { content: counter(s, decimal-leading-zero); font: 600 .9rem/1 var(--mono); color: var(--aksen); }
+
+    .jadwal { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; }
+    .jadwal li { position: relative; padding: 1.6rem 1.5rem 0 0; border-top: 2px solid var(--garis); }
+    .jadwal li::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; background: var(--aksen); transform: rotate(45deg); }
+    .jadwal time { display: block; margin-bottom: .5rem; font: 600 .85rem/1.4 var(--mono); color: var(--aksen); }
+    .jadwal strong { font-weight: 700; font-stretch: 106%; font-size: 1.15rem; line-height: 1.3; overflow-wrap: anywhere; }
+
+    .faq details { border-bottom: 1px solid var(--garis); }
+    .faq summary {
+      display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; cursor: pointer; list-style: none;
+      font-weight: 700; font-size: 1.1rem; line-height: 1.35; overflow-wrap: anywhere;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font: 600 1.3rem/1 var(--mono); color: var(--aksen); transition: transform 200ms var(--ease); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq p { margin: -.3rem 0 1.3rem; color: var(--redup); max-width: 60ch; }
+
+    .ajakan { text-align: left; }
+    .ajakan .wadah { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+    .ajakan h2 { margin: 0; max-width: 16ch; }
+
+    footer { padding: 2rem 0 2.5rem; border-top: 1px solid var(--garis); color: var(--redup); font-size: .85rem; }
+    footer .wadah { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; }
+    .powered { font: 500 .78rem/1 var(--mono); text-decoration: none; opacity: .8; }
+    .powered:hover { opacity: 1; text-decoration: underline; }
+
+    /* Layar arsip & status */
+    .layar-tengah { min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.25rem; text-align: center; }
+    .layar-tengah h1 { margin: 1rem auto; max-width: 18ch; font-size: clamp(2.2rem, 6vw, 4.2rem); }
+    .layar-tengah p { margin: 0 auto 2rem; max-width: 44ch; color: var(--redup); }
+    .layar-tengah .powered { display: inline-block; margin-top: 2.5rem; }
+    .cap-arsip { display: inline-block; padding: .45rem .8rem; border: 1px solid var(--garis); border-radius: 4px; font: 600 .78rem/1 var(--mono); color: var(--redup); }
+    .memuat { color: var(--redup); font: 500 .9rem/1 var(--mono); }
+
+    @media (max-width: 760px) {
+      .dua-kolom { grid-template-columns: 1fr; }
+      .jadwal { grid-template-columns: 1fr; border-left: 2px solid var(--garis); padding-left: 1.4rem; }
+      .jadwal li { border-top: 0; padding: 0 0 1.8rem; }
+      .jadwal li::before { top: 4px; left: calc(-1.4rem - 7px); }
+      .nav .tombol.kecil { padding-inline: .8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" aria-live="polite"><div class="layar-tengah"><p class="memuat">Memuat acara…</p></div></div>
+
+  <script type="module">
+    import { pilihConfig, rapikanConfig, statusAcara, waktuDari, sisaWaktu, teksDiAtas } from './arena.js';
+
+    // Ganti ke URL etalase publik KilatWeb setelah deploy (dipakai tautan "Powered by").
+    const URL_KILATWEB = 'https://kilatweb.github.io/';
+
+    const app = document.getElementById('app');
+    const tahun = new Date().getFullYear();
+
+    // Pembuat elemen kecil: semua isi config masuk lewat textContent (aman dari HTML sisipan).
+    function el(tag, attrs = {}, ...anak) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (v === false || v == null) continue;
+        if (k === 'class') n.className = v; else n.setAttribute(k, v === true ? '' : v);
+      }
+      for (const a of anak.flat()) if (a != null && a !== false) n.append(a instanceof Node ? a : document.createTextNode(String(a)));
+      return n;
+    }
+
+    const fmtTanggal = new Intl.DateTimeFormat('id-ID', { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+    function tombolDaftar(cfg, status, kecil = false) {
+      if (status === 'closed') return el('span', { class: 'tombol' + (kecil ? ' kecil' : ''), 'aria-disabled': 'true' }, 'Pendaftaran Ditutup');
+      const luar = /^https?:/i.test(cfg.cta_url);
+      const a = el('a', { class: 'tombol' + (kecil ? ' kecil' : ''), href: cfg.cta_url, target: luar ? '_blank' : null, rel: luar ? 'noopener' : null },
+        cfg.cta_label, kecil ? null : el('span', { class: 'panah', 'aria-hidden': 'true' }, '→'));
+      a.addEventListener('click', () => {
+        if (window.fbq) window.fbq('track', 'Lead');
+        if (window.ttq) window.ttq.track('ClickButton');
+      });
+      return a;
+    }
+
+    function poweredBy() {
+      return el('a', { class: 'powered', href: URL_KILATWEB, target: '_top' }, 'Powered by KilatWeb');
+    }
+
+    function layarArsip(cfg) {
+      document.title = `${cfg.event_title} · Selesai`;
+      app.replaceChildren(el('main', { class: 'layar-tengah' }, el('div', {},
+        el('span', { class: 'cap-arsip' }, 'Arsip'),
+        el('h1', {}, 'Acara Ini Telah Selesai'),
+        el('p', {}, el('strong', {}, cfg.event_title), '. ', cfg.archive_message),
+        el('div', {}, poweredBy()),
+      )));
+    }
+
+    function layarGagal() {
+      document.title = 'Acara belum bisa dimuat';
+      app.replaceChildren(el('main', { class: 'layar-tengah' }, el('div', {},
+        el('h1', {}, 'Halaman belum bisa dimuat'),
+        el('p', {}, 'Data acara tidak ditemukan atau formatnya rusak. Coba muat ulang sebentar lagi.'),
+        el('button', { class: 'tombol', type: 'button' }, 'Muat Ulang'),
+      )));
+      app.querySelector('button').addEventListener('click', () => location.reload());
+    }
+
+    function halaman(cfg, status) {
+      document.title = `${cfg.event_title} · ${cfg.brand_name}`;
+      document.querySelector('meta[name="description"]').setAttribute('content', cfg.tagline || cfg.event_title);
+
+      const tutupMs = waktuDari(cfg.deadline_iso);
+      const nodes = [];
+
+      nodes.push(el('header', { class: 'nav' }, el('div', { class: 'wadah' },
+        el('span', { class: 'merek' }, cfg.brand_name),
+        tombolDaftar(cfg, status, true),
+      )));
+
+      // Hero + papan skor
+      const label = status === 'closed'
+        ? el('span', { class: 'label-status tutup' }, el('i'), 'Pendaftaran ditutup')
+        : el('span', { class: 'label-status' }, el('i'), 'Pendaftaran dibuka');
+      let papan = null, tenggat = null;
+      if (status === 'closed') {
+        papan = el('div', { class: 'papan selesai' }, 'Pendaftaran sudah ditutup. Sampai jumpa di hari acara.');
+      } else if (tutupMs !== null) {
+        const kotak = (key, nama) => el('div', { class: 'angka' }, el('b', { 'data-k': key }, '00'), el('span', {}, nama));
+        papan = el('div', { class: 'papan', role: 'timer', 'aria-label': 'Hitung mundur penutupan pendaftaran' },
+          kotak('hari', 'Hari'), el('span', { class: 'pemisah', 'aria-hidden': 'true' }, ':'),
+          kotak('jam', 'Jam'), el('span', { class: 'pemisah', 'aria-hidden': 'true' }, ':'),
+          kotak('menit', 'Menit'), el('span', { class: 'pemisah', 'aria-hidden': 'true' }, ':'),
+          kotak('detik', 'Detik'));
+        tenggat = el('p', { class: 'tenggat' }, `Ditutup ${fmtTanggal.format(tutupMs)} WIB`);
+      }
+      nodes.push(el('main', {},
+        el('div', { class: 'hero' }, el('div', { class: 'wadah' },
+          label,
+          el('h1', {}, cfg.event_title),
+          cfg.tagline ? el('p', { class: 'tagline' }, cfg.tagline) : null,
+          papan, tenggat,
+          tombolDaftar(cfg, status),
+        )),
+
+        cfg.highlights.length ? el('section', { 'aria-labelledby': 'h-sorotan' }, el('div', { class: 'wadah dua-kolom' },
+          el('h2', { id: 'h-sorotan' }, 'Kenapa harus ikut'),
+          el('ol', { class: 'sorotan' }, cfg.highlights.map((h) => el('li', {}, h))),
+        )) : null,
+
+        cfg.timeline.length ? el('section', { 'aria-labelledby': 'h-jadwal' }, el('div', { class: 'wadah' },
+          el('h2', { id: 'h-jadwal' }, 'Jadwal acara'),
+          el('ol', { class: 'jadwal' }, cfg.timeline.map((t) => el('li', {}, el('time', {}, t.date), el('strong', {}, t.title)))),
+        )) : null,
+
+        cfg.faqs.length ? el('section', { class: 'faq', 'aria-labelledby': 'h-faq' }, el('div', { class: 'wadah dua-kolom' },
+          el('h2', { id: 'h-faq' }, 'Pertanyaan yang sering muncul'),
+          el('div', {}, cfg.faqs.map((f, i) => el('details', { open: i === 0 }, el('summary', {}, f.q), el('p', {}, f.a)))),
+        )) : null,
+
+        el('section', { class: 'ajakan', id: 'daftar', 'aria-labelledby': 'h-daftar' }, el('div', { class: 'wadah' },
+          el('h2', { id: 'h-daftar' }, status === 'closed' ? 'Pendaftaran sudah ditutup' : 'Siap ambil bagian?'),
+          tombolDaftar(cfg, status),
+        )),
+      ));
+
+      nodes.push(el('footer', {}, el('div', { class: 'wadah' },
+        el('span', {}, `© ${tahun} ${cfg.brand_name}`),
+        cfg.show_powered_by ? poweredBy() : null,
+      )));
+
+      app.replaceChildren(...nodes);
+      if (papan && tutupMs !== null && status === 'active') jalankanHitung(cfg, tutupMs);
+    }
+
+    function jalankanHitung(cfg, tutupMs) {
+      const kotak = Object.fromEntries([...app.querySelectorAll('[data-k]')].map((b) => [b.dataset.k, b]));
+      const dua = (n) => String(n).padStart(2, '0');
+      const tik = () => {
+        const sekarang = Date.now();
+        if (sekarang >= tutupMs) { clearInterval(id); mulai(cfg); return; } // berganti ke status "ditutup"
+        const s = sisaWaktu(tutupMs, sekarang);
+        for (const k of ['hari', 'jam', 'menit', 'detik']) {
+          const v = k === 'hari' ? String(s[k]).padStart(2, '0') : dua(s[k]);
+          if (kotak[k].textContent !== v) {
+            kotak[k].textContent = v;
+            kotak[k].classList.remove('tik'); void kotak[k].offsetWidth; kotak[k].classList.add('tik');
+          }
+        }
+      };
+      const id = setInterval(tik, 1000);
+      tik();
+    }
+
+    function pasangPixel(cfg) {
+      if (cfg.pixel_id) {
+        !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', cfg.pixel_id); window.fbq('track', 'PageView');
+      }
+      if (cfg.tiktok_pixel_id) {
+        !function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie"]; ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e }; ttq.load = function (e, n) { var i = "https://analytics.tiktok.com/i18n/pixel/events.js"; ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = i, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {}; var o = d.createElement("script"); o.type = "text/javascript", o.async = !0, o.src = i + "?sdkid=" + e + "&lib=" + t; var a = d.getElementsByTagName("script")[0]; a.parentNode.insertBefore(o, a) }; ttq.load(cfg.tiktok_pixel_id); ttq.page(); }(window, document, 'ttq');
+      }
+    }
+
+    let cfgCache = null;
+    function mulai(cfg) {
+      const status = statusAcara(cfg, Date.now(), location.search);
+      if (status === 'archived') return layarArsip(cfg);
+      halaman(cfg, status);
+    }
+
+    try {
+      const res = await fetch(pilihConfig(location.search), { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      cfgCache = rapikanConfig(await res.json());
+      document.documentElement.style.setProperty('--aksen', cfgCache.accent_color);
+      document.documentElement.style.setProperty('--di-aksen', teksDiAtas(cfgCache.accent_color));
+      mulai(cfgCache);
+      if (statusAcara(cfgCache, Date.now(), location.search) !== 'archived') pasangPixel(cfgCache);
+    } catch (err) {
+      console.warn('Config acara gagal dimuat:', err.message);
+      layarGagal();
+    }
+  </script>
+</body>
+</html>

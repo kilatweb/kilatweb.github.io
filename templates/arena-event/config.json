@@ -1,0 +1,29 @@
+{
+  "brand_name": "KilatWeb",
+  "event_title": "Hackathon Nusantara 2027",
+  "tagline": "Bangun Solusi Digital dalam 48 Jam. Total Hadiah Rp25.000.000",
+  "accent_color": "#2563EB",
+  "deadline_iso": "2027-02-15T23:59:00+07:00",
+  "expired_at": "2027-03-01T23:59:00+07:00",
+  "status": "active",
+  "cta_label": "Daftar Sekarang",
+  "cta_url": "#daftar",
+  "show_powered_by": true,
+  "pixel_id": "",
+  "tiktok_pixel_id": "",
+  "highlights": [
+    "Total Hadiah Rp25 Juta + Sertifikat Nasional",
+    "Terbuka untuk Mahasiswa & Umum (Tim 2–4 Orang)",
+    "Mentoring Langsung dari Praktisi Industri"
+  ],
+  "timeline": [
+    { "date": "1–15 Feb 2027", "title": "Pendaftaran & Pengumpulan Ide" },
+    { "date": "20–22 Feb 2027", "title": "Babak Final 48 Jam (Online)" },
+    { "date": "25 Feb 2027", "title": "Pengumuman Pemenang" }
+  ],
+  "faqs": [
+    { "q": "Apakah biaya pendaftaran gratis?", "a": "Gratis untuk babak penyisihan." },
+    { "q": "Boleh ikut perorangan?", "a": "Minimal 2 orang per tim." }
+  ],
+  "archive_message": "Terima kasih untuk semua tim yang sudah bertanding. Sampai jumpa di edisi berikutnya."
+}
