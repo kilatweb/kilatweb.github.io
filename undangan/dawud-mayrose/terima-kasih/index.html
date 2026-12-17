@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terima kasih · Pawiwahan Dawud & Mayrose</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a08;--ink:#efe6d2;--soft:#b8ab8e;--gold:#d4af37;--gold2:#f3d98b;--line:#d4af3755}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:32px 20px;text-align:center;color:var(--ink);
+ font:18px/1.6 "Cormorant Garamond",Georgia,serif;background:radial-gradient(ellipse at 50% 30%,#3a2c0c 0,#0b0a08 65%)}
+main{max-width:560px;display:grid;gap:10px;justify-items:center}
+svg{width:110px;filter:drop-shadow(0 0 20px #d4af3740)}
+h1{font:700 clamp(36px,9vw,56px)/1.05 Cinzel,serif;margin:8px 0 0;
+ background:linear-gradient(180deg,#f8e7a8,#c9a13a 70%,#8d6b1d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nama{font:500 24px/1.2 Cinzel,serif;color:var(--gold2);margin:0}
+p{margin:0}
+.info{border:1px solid var(--line);border-radius:10px;padding:16px 22px;margin-top:14px;background:#15120d}
+.info b{font:600 17px Cinzel,serif;color:var(--gold2);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;margin-top:20px;border-radius:999px;
+ border:1px solid var(--gold);color:var(--gold2);font:600 15px Cinzel,serif;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.note{font-size:15px;color:var(--soft);margin-top:24px}
+.rise{animation:rise 1s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none}}
+</style>
+</head>
+<body>
+<main class="rise">
+ <svg viewBox="0 0 200 300" aria-hidden="true">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7a8"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#8d6b1d"/></linearGradient></defs>
+  <path d="M100 6C70 60 26 120 18 190c-4 40 14 70 42 78h80c28-8 46-38 42-78C174 120 130 60 100 6Z" fill="#14100a" stroke="url(#g)" stroke-width="5"/>
+  <path d="M100 60V226" stroke="#d4af37" stroke-width="4"/>
+  <g stroke="url(#g)" stroke-width="3" fill="none">
+   <path d="M100 110c-22-6-38-20-46-38M100 110c22-6 38-20 46-38"/>
+   <path d="M100 160c-28-4-48-22-58-44M100 160c28-4 48-22 58-44"/>
+  </g>
+  <path d="M62 268V226h76v42" fill="#14100a" stroke="url(#g)" stroke-width="4"/>
+  <path d="M56 226h88l-10-12H66Z" fill="url(#g)"/>
+ </svg>
+ <h1>Matur nuwun</h1>
+ <p class="nama" id="nama"></p>
+ <p id="pesan">Konfirmasi kehadiran Anda telah kami terima.</p>
+ <div class="info">
+  <b>Jumat, 25 Desember 2026</b>
+  <p>09.00 WIB · Hotel Niagara Jakarta</p>
+ </div>
+ <a class="btn" href="../">Kembali ke undangan</a>
+ <p class="note">Dawud &amp; Mayrose beserta keluarga</p>
+</main>
+<script>
+{
+let r = null;
+try { r = JSON.parse(sessionStorage.getItem("rsvp") || "null"); } catch {}
+if (r && r.nama) {
+ document.getElementById("nama").textContent = r.nama;
+ document.getElementById("pesan").textContent = String(r.hadir || "").startsWith("Mohon")
+  ? "Terima kasih atas doa dan restunya. Kehadiran Anda di hati kami sudah sangat berarti."
+  : "Konfirmasi kehadiran Anda telah kami terima. Sampai jumpa di hari bahagia kami.";
+}
+}
+</script>
+</body>
+</html>
