@@ -1,0 +1,27 @@
+{
+  "brand_name": "Kelas Data Akhir Pekan",
+  "event_title": "Webinar: Dashboard Pertamamu dalam 90 Menit",
+  "tagline": "Gratis, online, dan pulang membawa satu dashboard jadi.",
+  "accent_color": "#059669",
+  "deadline_iso": "2027-01-24T12:00:00+07:00",
+  "expired_at": "2027-02-07T23:59:00+07:00",
+  "status": "active",
+  "cta_label": "Ambil Kursi Gratis",
+  "cta_url": "#daftar",
+  "show_powered_by": false,
+  "pixel_id": "",
+  "highlights": [
+    "Sesi Praktik Langsung, Bukan Cuma Slide",
+    "E-Sertifikat untuk Peserta Hadir Penuh",
+    "Rekaman Tersedia 7 Hari"
+  ],
+  "timeline": [
+    { "date": "s.d. 24 Jan 2027", "title": "Pendaftaran Dibuka" },
+    { "date": "25 Jan 2027, 19.30 WIB", "title": "Sesi Live via Zoom" },
+    { "date": "26 Jan 2027", "title": "Rekaman & Sertifikat Dikirim" }
+  ],
+  "faqs": [
+    { "q": "Perlu bisa coding?", "a": "Tidak. Cukup laptop dan akun Google." },
+    { "q": "Dapat materinya?", "a": "Ya, slide dan file latihan dibagikan setelah sesi." }
+  ]
+}

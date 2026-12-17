@@ -1,0 +1,27 @@
+{
+  "brand_name": "Liga Kampus Esports",
+  "event_title": "Turnamen Mobile Legends Antar Kampus",
+  "tagline": "64 tim, 3 pekan, 1 piala bergilir. Grand final disiarkan langsung.",
+  "accent_color": "#E11D48",
+  "deadline_iso": "2027-01-31T21:00:00+07:00",
+  "expired_at": "2027-03-15T23:59:00+07:00",
+  "status": "active",
+  "cta_label": "Daftarkan Tim",
+  "cta_url": "#daftar",
+  "show_powered_by": true,
+  "pixel_id": "",
+  "highlights": [
+    "Hadiah Rp7.500.000 + Piala Bergilir",
+    "Format Double Elimination, Best of 3",
+    "Slot Terbatas 64 Tim"
+  ],
+  "timeline": [
+    { "date": "s.d. 31 Jan 2027", "title": "Pendaftaran Tim" },
+    { "date": "6–20 Feb 2027", "title": "Babak Grup Online" },
+    { "date": "27 Feb 2027", "title": "Grand Final" }
+  ],
+  "faqs": [
+    { "q": "Berapa biaya pendaftaran?", "a": "Rp100.000 per tim, dibayar setelah lolos verifikasi." },
+    { "q": "Boleh pakai pemain cadangan?", "a": "Boleh, maksimal 1 cadangan per tim." }
+  ]
+}
