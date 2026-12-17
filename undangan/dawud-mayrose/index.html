@@ -4,9 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pawiwahan Dawud & Mayrose</title>
-<meta name="claude:search" content="Undangan pernikahan digital bernuansa Jawa dan wayang dengan warna hitam dan emas. Tamu melihat nama mempelai, hitung mundur, waktu dan lokasi acara, lalu mengisi konfirmasi kehadiran yang langsung tersimpan. Tampil seperti kartu undangan elegan dengan gunungan wayang emas.">
 <meta name="description" content="Undangan pernikahan Dawud & Mayrose, Jumat 25 Desember 2026, Hotel Niagara Jakarta.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a08">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pawiwahan Dawud & Mayrose">
+<meta property="og:description" content="Jumat, 25 Desember 2026 · 09.00 WIB · Hotel Niagara Jakarta. Mohon doa restu dan konfirmasi kehadiran Anda.">
+<meta property="og:image" content="https://kilatweb.github.io/undangan/dawud-mayrose/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 300%27%3E%3Cpath d=%27M100 6C70 60 26 120 18 190c-4 40 14 70 42 78h80c28-8 46-38 42-78C174 120 130 60 100 6Z%27 fill=%27%23111%27 stroke=%27%23d4af37%27 stroke-width=%2716%27/%3E%3Cpath d=%27M100 60V230%27 stroke=%27%23d4af37%27 stroke-width=%2714%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +44,7 @@ h1 i{font-family:"Cormorant Garamond",serif;font-weight:500;display:block;font-s
 .orn{width:180px;margin:0 auto 18px;display:block}
 h2{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 14px}
 .jw{font-style:italic;color:var(--gold);font-size:20px;margin:0}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin-top:28px}
+.pair{max-width:460px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;margin-top:28px}
 .pair .cz{font-size:30px;line-height:1.1}
 .amp{font:500 44px/1 "Cormorant Garamond",serif;color:var(--gold)}
 .card{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:28px 22px;position:relative}
@@ -54,6 +62,12 @@ form{display:grid;gap:14px;text-align:start}
 label{font-size:15px;color:var(--soft);display:grid;gap:6px}
 input,select,textarea{font:16px "Cormorant Garamond",serif;font-size:17px;color:var(--ink);background:#0b0a08;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px}
 textarea{min-height:90px;resize:vertical}
+select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;
+ background:#0b0a08 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23d4af37' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+select:disabled{opacity:.45;cursor:not-allowed}
+.tamu{font-family:Cinzel,serif;color:var(--soft);font-size:14px;margin:18px 0 0}
+.tamu b{display:block;font:500 22px/1.2 "Cormorant Garamond",serif;color:var(--ink);margin-top:2px}
+.tiba{font:500 20px Cinzel,serif;color:var(--gold2);margin-top:26px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .note{font-size:14px;color:var(--soft);margin:10px 0 0}
 footer{text-align:center;padding:40px 20px 56px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
@@ -90,7 +104,9 @@ footer .cz{font-size:15px}
  <p class="kicker rise">Pawiwahan</p>
  <h1 class="rise">Dawud <i>&amp;</i> Mayrose</h1>
  <p class="date rise">Jumat, 25 Desember 2026</p>
- <div class="count rise" id="count" aria-live="polite">
+ <p class="tamu rise" id="untuk" hidden>Kepada Yth.<b id="untukNama"></b></p>
+ <p class="tiba" id="tiba" hidden>Hari bahagia telah tiba</p>
+ <div class="count rise" id="count">
   <div><b id="cd">0</b><span>Hari</span></div>
   <div><b id="ch">0</b><span>Jam</span></div>
   <div><b id="cm">0</b><span>Menit</span></div>
@@ -162,14 +178,22 @@ footer .cz{font-size:15px}
 const ACARA = new Date("2026-12-25T09:00:00+07:00");
 const $ = i => document.getElementById(i);
 const pad = n => String(n).padStart(2, "0");
+let jam = 0;
 const tick = () => {
  let s = Math.max(0, Math.floor((ACARA - Date.now()) / 1000));
+ if (!s) { $("count").hidden = true; $("tiba").hidden = false; clearInterval(jam); return; }
  $("cd").textContent = Math.floor(s / 86400);
  $("ch").textContent = pad(Math.floor(s % 86400 / 3600));
  $("cm").textContent = pad(Math.floor(s % 3600 / 60));
  $("cs").textContent = pad(s % 60);
 };
-tick(); setInterval(tick, 1000);
+jam = setInterval(tick, 1000); tick();
+
+const tamu = (new URLSearchParams(location.search).get("to") || "").replace(/[+_]/g, " ").trim().slice(0, 60);
+if (tamu) { $("untukNama").textContent = tamu; $("untuk").hidden = false; $("nama").value = tamu; }
+
+const atur = () => { const no = $("hadir").value.startsWith("Mohon"); $("jumlah").disabled = no; };
+$("hadir").addEventListener("change", atur); atur();
 
 $("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
  + "&text=" + encodeURIComponent("Pernikahan Dawud & Mayrose")
@@ -184,7 +208,7 @@ form.addEventListener("submit", async e => {
  const nama = $("nama").value.trim();
  if (!nama) { info.textContent = "Isi nama dulu ya."; $("nama").focus(); return; }
  const data = new URLSearchParams();
- for (const k in F) data.append(F[k], $(k).value.trim());
+ for (const k in F) data.append(F[k], k === "jumlah" && $("jumlah").disabled ? "0" : $(k).value.trim());
  btn.disabled = true; btn.textContent = "Mengirim…"; info.textContent = "";
  try {
   await fetch(FORM, { method: "POST", mode: "no-cors", body: data });
@@ -198,6 +222,5 @@ form.addEventListener("submit", async e => {
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
