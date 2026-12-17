@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Rekap Tamu · KilatWeb</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 200 300%27%3E%3Cpath d=%27M100 6C70 60 26 120 18 190c-4 40 14 70 42 78h80c28-8 46-38 42-78C174 120 130 60 100 6Z%27 fill=%27%23111%27 stroke=%27%23d4af37%27 stroke-width=%2716%27/%3E%3Cpath d=%27M100 60V230%27 stroke=%27%23d4af37%27 stroke-width=%2714%27/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a08;--panel:#15120d;--ink:#efe6d2;--soft:#b8ab8e;--gold:#d4af37;--gold2:#f3d98b;--line:#d4af3755;--rose:#d98c7a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:
+ radial-gradient(circle at 50% 0,var(--gold) 0 9px,transparent 10px),radial-gradient(circle at 0 50%,var(--gold) 0 9px,transparent 10px),
+ radial-gradient(circle at 100% 50%,var(--gold) 0 9px,transparent 10px),radial-gradient(circle at 50% 100%,var(--gold) 0 9px,transparent 10px);background-size:36px 36px}
+h1,h2,.cz{font-family:Cinzel,serif;font-weight:500;color:var(--gold2)}
+h1{font:700 clamp(34px,8vw,52px)/1.05 Cinzel,serif;margin:6px 0;background:linear-gradient(180deg,#f8e7a8,#c9a13a 70%,#8d6b1d);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:0 0 14px}
+p{margin:0}
+.gun{width:96px;filter:drop-shadow(0 0 20px #d4af3740)}
+.kicker{font-family:Cinzel,serif;letter-spacing:.12em;color:var(--soft);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--gold);
+ color:#1a1406;background:linear-gradient(180deg,#f3d98b,#c9a13a);font:600 14px Cinzel,serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+input{font:17px "Cormorant Garamond",serif;color:var(--ink);background:#0b0a08;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;width:100%}
+[hidden]{display:none!important}
+
+#gerbang{min-height:100svh;display:grid;place-items:center;padding:24px 20px;text-align:center;background:radial-gradient(ellipse at 50% 35%,#3a2c0c 0,#0b0a08 62%)}
+#gerbang form{width:min(100%,360px);display:grid;gap:12px;margin-top:20px}
+#pin{text-align:center;font:600 26px Cinzel,serif;letter-spacing:.3em}
+.ingat{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--soft);font-size:15px}
+.ingat input{width:18px;min-height:18px;accent-color:var(--gold)}
+#salah{color:var(--rose);min-height:1.5em;font-size:15px}
+
+header{border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,#3a2c0c 0,#0b0a08 70%);padding:36px 20px 28px;text-align:center}
+header .sub{color:var(--gold);font:500 16px Cinzel,serif}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 64px;display:grid;gap:36px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px 14px;text-align:center;position:relative}
+.stat b{display:block;font:700 clamp(34px,8vw,52px)/1 Cinzel,serif;color:var(--gold2)}
+.stat span{color:var(--soft);font-size:15px}
+.stat.utama{border-color:var(--gold)}
+.bar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#2a241a;margin-top:14px}
+.bar i{display:block;background:linear-gradient(90deg,#c9a13a,#f3d98b)}
+.bar i+i{background:var(--rose)}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--soft);font-size:15px;margin-top:6px}
+.alat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.alat input{flex:1 1 220px;width:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 13px Cinzel,serif;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--gold);color:#1a1406;background:var(--gold2)}
+.daftar{display:grid;gap:8px}
+.tamu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:12px 16px}
+.tamu .n{font:600 19px "Cormorant Garamond",serif;color:var(--ink)}
+.tamu .w{color:var(--soft);font-size:14px}
+.tag{font:600 12px Cinzel,serif;padding:4px 10px;border-radius:99px;border:1px solid var(--gold);color:var(--gold2);white-space:nowrap}
+.tag.no{border-color:var(--rose);color:var(--rose)}
+.ucapan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.uc{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:18px;position:relative}
+.uc::before{content:"\201C";position:absolute;top:-6px;left:12px;font:700 48px/1 Cinzel,serif;color:var(--gold)}
+.uc p{font-style:italic;margin-top:8px}
+.uc .w{color:var(--gold);font:500 14px Cinzel,serif;margin-top:10px}
+.kosong{color:var(--soft);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:10px}
+.kaki{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold2);color:#1a1406;padding:10px 18px;border-radius:99px;font:600 14px Cinzel,serif}
+.demo{position:sticky;top:0;z-index:5;display:flex;gap:8px 14px;align-items:center;justify-content:center;flex-wrap:wrap;
+ padding:8px 14px;background:#f3d98b;color:#1a1406;font:600 14px Cinzel,serif;text-align:center}
+.demo a{color:#1a1406;text-underline-offset:3px}
+.demo a.pesan{background:#1a1406;color:#f3d98b;padding:6px 14px;border-radius:99px;text-decoration:none}
+@media(max-width:520px){.demo{font-size:12px;gap:6px 10px;padding:6px 10px}.demo .fiktif{display:none}}
+.baru{border-color:var(--gold2)!important;box-shadow:0 0 0 1px var(--gold2)}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat.utama{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><span>Demo KilatWeb<span class="fiktif"> · nama &amp; acara fiktif</span></span> <a href="../undangan/">Kembali ke undangan demo</a> <a class="pesan" href="https://wa.me/6282146154912?text=Halo%20KilatWeb%2C%20saya%20sudah%20lihat%20demo%20undangan%20pernikahan%20dan%20mau%20pesan%20untuk%20acara%20saya." target="_blank" rel="noopener">Pesan undangan seperti ini</a></div>
+
+<section id="gerbang">
+ <div>
+  <svg class="gun" viewBox="0 0 200 300" aria-hidden="true">
+   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e7a8"/><stop offset=".6" stop-color="#d4af37"/><stop offset="1" stop-color="#8d6b1d"/></linearGradient></defs>
+   <path d="M100 6C70 60 26 120 18 190c-4 40 14 70 42 78h80c28-8 46-38 42-78C174 120 130 60 100 6Z" fill="#14100a" stroke="url(#g)" stroke-width="5"/>
+   <path d="M100 60V226" stroke="#d4af37" stroke-width="4"/>
+   <g stroke="url(#g)" stroke-width="3" fill="none"><path d="M100 110c-22-6-38-20-46-38M100 110c22-6 38-20 46-38"/><path d="M100 160c-28-4-48-22-58-44M100 160c28-4 48-22 58-44"/></g>
+   <path d="M62 268V226h76v42" fill="#14100a" stroke="url(#g)" stroke-width="4"/><path d="M56 226h88l-10-12H66Z" fill="url(#g)"/>
+  </svg>
+  <p class="kicker" style="margin-top:14px">Rekap tamu</p>
+  <h1>Raka &amp; Sekar</h1>
+  <p style="color:var(--soft)">Halaman khusus penyelenggara. Untuk demo, gunakan PIN <b style="color:var(--gold2)">123456</b>.</p>
+  <form id="fpin" autocomplete="off">
+   <input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="PIN 6 angka" required>
+   <label class="ingat"><input type="checkbox" id="ingat" checked> Ingat di perangkat ini</label>
+   <button class="btn" id="buka" type="submit">Buka rekap</button>
+   <p id="salah" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
+
+<div id="isi" hidden>
+ <header>
+  <p class="kicker">Rekap tamu</p>
+  <h1>Raka &amp; Sekar</h1>
+  <p class="sub"><span class="tgl">Sabtu</span> · 10.00 WIB · Pendopo Kencana, Yogyakarta</p>
+  <p style="color:var(--soft);margin-top:6px" id="hitung"></p>
+ </header>
+ <main>
+  <section>
+   <div class="stats">
+    <div class="stat utama"><b id="sTamu">0</b><span>Total tamu hadir</span></div>
+    <div class="stat"><b id="sHadir">0</b><span>Konfirmasi hadir</span></div>
+    <div class="stat"><b id="sTidak">0</b><span>Berhalangan</span></div>
+   </div>
+   <div class="bar" aria-hidden="true"><i id="bHadir" style="width:0"></i><i id="bTidak" style="width:0"></i></div>
+   <div class="legend"><span id="lHadir"></span><span id="lTidak"></span></div>
+  </section>
+
+  <section>
+   <h2>Daftar tamu</h2>
+   <div class="alat">
+    <input id="cari" type="search" placeholder="Cari nama tamu" aria-label="Cari nama tamu">
+    <div class="chips" role="group" aria-label="Saring status">
+     <button class="chip" data-f="semua" aria-pressed="true">Semua</button>
+     <button class="chip" data-f="hadir" aria-pressed="false">Hadir</button>
+     <button class="chip" data-f="tidak" aria-pressed="false">Berhalangan</button>
+    </div>
+   </div>
+   <div class="daftar" id="daftar"></div>
+  </section>
+
+  <section>
+   <h2>Ucapan &amp; doa</h2>
+   <div class="ucapan" id="ucapan"></div>
+  </section>
+
+  <div class="kaki">
+   <span id="segar">Memuat data…</span>
+   <span style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost" id="salin" type="button">Salin daftar</button>
+    <button class="btn" id="muat" type="button">Perbarui</button>
+   </span>
+  </div>
+  <p style="color:var(--soft);font-size:14px;text-align:center">Data tamu di demo ini fiktif. Konfirmasi yang Anda isi di undangan demo hanya tersimpan di perangkat Anda sendiri.<br>Di undangan sungguhan, konfirmasi tamu masuk ke rekap ini dalam 1–5 menit. Rekap oleh KilatWeb</p>
+ </main>
+</div>
+<div id="toast" hidden></div>
+
+<script>
+{
+const PIN = "123456";
+const acaraDemo = () => {
+ const d = new Date(Date.now() + 30 * 864e5);
+ const wib = new Date(d.getTime() + 7 * 36e5);
+ const tambah = (6 - wib.getUTCDay() + 7) % 7;
+ return new Date(Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), wib.getUTCDate() + tambah, 3, 0));
+};
+const ACARA = acaraDemo();
+const TGL = ACARA.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
+for (const e of document.querySelectorAll(".tgl")) e.textContent = TGL;
+const $ = i => document.getElementById(i);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let SRC = "", data = [], filter = "semua", timer = 0;
+
+async function bukaKunci(pin) {
+ if (pin !== PIN) throw new Error("PIN");
+ return "demo";
+}
+
+const jamLalu = (j) => new Date(Date.now() - j * 36e5).toISOString();
+const CONTOH = [
+ ["Budi Santoso", "Insya Allah hadir", "2", "Selamat menempuh hidup baru, semoga menjadi keluarga yang sakinah.", 52],
+ ["Siti Aminah", "Insya Allah hadir", "1", "", 49],
+ ["Keluarga Pak Hadi", "Insya Allah hadir", "4", "Turut berbahagia. Semoga langgeng sampai kakek nenek.", 47],
+ ["Rina & Dimas", "Insya Allah hadir", "2", "Akhirnya! Selamat ya Raka & Sekar.", 40],
+ ["Agus Prasetyo", "Mohon maaf, belum bisa hadir", "0", "Mohon maaf belum bisa datang, doa terbaik dari jauh.", 33],
+ ["Ayu Lestari", "Insya Allah hadir", "1", "", 30],
+ ["Dewi Kartika", "Insya Allah hadir", "2", "Semoga menjadi pasangan yang saling menguatkan.", 26],
+ ["Fajar Nugroho", "Insya Allah hadir", "3", "", 21],
+ ["Wulan Sari", "Mohon maaf, belum bisa hadir", "0", "", 17],
+ ["Teguh Wibowo", "Insya Allah hadir", "2", "Barakallahu lakuma. Lancar sampai hari H!", 12],
+ ["Maya Putri", "Insya Allah hadir", "1", "", 7],
+ ["Bayu Saputra", "Insya Allah hadir", "2", "Siap meramaikan pendopo!", 3],
+].map(([nama, hadir, jumlah, ucapan, j]) => ({ waktu: jamLalu(j), nama, hadir, jumlah, ucapan }));
+const fmt = iso => new Date(iso).toLocaleString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
+
+function csv(t) {
+ const rows = []; let row = [], f = "", q = false;
+ for (let i = 0; i < t.length; i++) {
+  const c = t[i];
+  if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+  else if (c === '"') q = true;
+  else if (c === ",") { row.push(f); f = ""; }
+  else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+  else if (c !== "\r") f += c;
+ }
+ if (f || row.length) { row.push(f); rows.push(row); }
+ return rows;
+}
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const tidak = r => /mohon|tidak|belum/i.test(r.hadir);
+
+function gambar() {
+ const hadir = data.filter(r => !tidak(r)), no = data.filter(tidak);
+ const total = hadir.reduce((s, r) => s + (parseInt(r.jumlah, 10) || 1), 0);
+ $("sTamu").textContent = total; $("sHadir").textContent = hadir.length; $("sTidak").textContent = no.length;
+ const n = data.length || 1;
+ $("bHadir").style.width = (hadir.length / n * 100) + "%"; $("bTidak").style.width = (no.length / n * 100) + "%";
+ $("lHadir").textContent = data.length ? `${hadir.length} dari ${data.length} konfirmasi akan hadir` : "Belum ada konfirmasi";
+ $("lTidak").textContent = no.length ? `${no.length} berhalangan` : "";
+
+ const q = $("cari").value.trim().toLowerCase();
+ const list = data.filter(r => (filter === "semua" || (filter === "tidak") === tidak(r)) && r.nama.toLowerCase().includes(q));
+ const d = $("daftar"); d.replaceChildren();
+ if (!list.length) d.append(el("p", "kosong", data.length ? "Tidak ada tamu yang cocok." : "Belum ada tamu yang mengisi konfirmasi."));
+ for (const r of list) {
+  const row = el("div", "tamu" + (r.baru ? " baru" : ""));
+  row.append(el("span", "n", r.nama), el("span", "tag" + (tidak(r) ? " no" : ""), tidak(r) ? "Berhalangan" : `Hadir · ${parseInt(r.jumlah, 10) || 1} orang`), el("span", "w", r.baru ? r.waktu + " · konfirmasi dari Anda" : r.waktu));
+  d.append(row);
+ }
+
+ const u = $("ucapan"); u.replaceChildren();
+ const uc = data.filter(r => r.ucapan);
+ if (!uc.length) u.append(el("p", "kosong", "Ucapan dari tamu akan tampil di sini."));
+ for (const r of uc) { const c = el("div", "uc"); c.append(el("p", "", r.ucapan), el("p", "w", r.nama)); u.append(c); }
+}
+
+async function muat() {
+ let milik = [];
+ try { milik = JSON.parse(localStorage.getItem("kilatweb-demo-rsvp") || "[]"); } catch {}
+ milik = milik.filter(x => x && typeof x.nama === "string").map(x => ({
+  waktu: fmt(x.waktu), nama: String(x.nama).slice(0, 60), hadir: String(x.hadir || ""), jumlah: String(x.jumlah || ""), ucapan: String(x.ucapan || "").slice(0, 300), baru: true }));
+ data = [...milik.reverse(), ...CONTOH.map(x => ({ ...x, waktu: fmt(x.waktu) })).reverse()];
+ gambar();
+ $("segar").textContent = "Diperbarui " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " · " + data.length + " konfirmasi";
+}
+
+function hitung() {
+ const s = Math.floor((ACARA - Date.now()) / 1000);
+ $("hitung").textContent = s > 0 ? `${Math.floor(s / 86400)} hari ${Math.floor(s % 86400 / 3600)} jam lagi` : "Hari bahagia telah tiba";
+}
+
+async function masuk(pin, ingat) {
+ SRC = await bukaKunci(pin);
+ try { ingat ? localStorage.setItem("rekap-demo", "1") : localStorage.removeItem("rekap-demo"); } catch {}
+ $("gerbang").hidden = true; $("isi").hidden = false;
+ hitung(); setInterval(hitung, 60000);
+ await muat(); clearInterval(timer); timer = setInterval(muat, 120000);
+}
+
+$("fpin").addEventListener("submit", async e => {
+ e.preventDefault();
+ $("buka").disabled = true; $("salah").textContent = "";
+ try { await masuk($("pin").value.trim(), $("ingat").checked); }
+ catch { $("salah").textContent = "PIN belum tepat. Coba lagi."; $("pin").select(); }
+ $("buka").disabled = false;
+});
+$("cari").addEventListener("input", gambar);
+for (const c of document.querySelectorAll(".chip")) c.addEventListener("click", () => {
+ filter = c.dataset.f;
+ for (const x of document.querySelectorAll(".chip")) x.setAttribute("aria-pressed", x === c);
+ gambar();
+});
+$("muat").addEventListener("click", muat);
+$("salin").addEventListener("click", async () => {
+ const hadir = data.filter(r => !tidak(r)), no = data.filter(tidak);
+ const t = ["Rekap tamu Raka & Sekar (demo KilatWeb)", `Total tamu hadir: ${$("sTamu").textContent} orang`, "",
+  "HADIR:", ...hadir.map((r, i) => `${i + 1}. ${r.nama} (${parseInt(r.jumlah, 10) || 1} orang)`), "",
+  "BERHALANGAN:", ...(no.length ? no.map((r, i) => `${i + 1}. ${r.nama}`) : ["-"])].join("\n");
+ let ok = true;
+ try { await navigator.clipboard.writeText(t); } catch { ok = false; }
+ const k = $("toast"); k.textContent = ok ? "Daftar tersalin" : "Gagal menyalin"; k.hidden = false; setTimeout(() => k.hidden = true, 1800);
+});
+
+let simpan = null;
+try { simpan = localStorage.getItem("rekap-demo") && "123456"; } catch {}
+if (simpan) masuk(simpan, true).catch(() => { try { localStorage.removeItem("rekap-demo"); } catch {} });
+}
+</script>
+</body>
+</html>
