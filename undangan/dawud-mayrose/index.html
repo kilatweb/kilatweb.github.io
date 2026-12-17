@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pawiwahan Dawud & Mayrose</title>
-<meta name="claude:search" content="Undangan pernikahan digital bernuansa Jawa dan wayang dengan warna hitam dan emas. Tamu melihat nama mempelai, hitung mundur, waktu dan lokasi acara, lalu mengisi konfirmasi kehadiran yang dikirim lewat WhatsApp. Tampil seperti kartu undangan elegan dengan gunungan wayang emas.">
+<meta name="claude:search" content="Undangan pernikahan digital bernuansa Jawa dan wayang dengan warna hitam dan emas. Tamu melihat nama mempelai, hitung mundur, waktu dan lokasi acara, lalu mengisi konfirmasi kehadiran yang langsung tersimpan. Tampil seperti kartu undangan elegan dengan gunungan wayang emas.">
 <meta name="description" content="Undangan pernikahan Dawud & Mayrose, Jumat 25 Desember 2026, Hotel Niagara Jakarta.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +47,7 @@ h2{font-size:clamp(28px,6vw,38px);line-height:1.1;margin:0 0 14px}
 .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--gold);
  color:#1a1406;background:linear-gradient(180deg,#f3d98b,#c9a13a);font:600 15px Cinzel,serif;text-decoration:none;cursor:pointer}
+button.btn{border-style:solid}.btn:disabled{opacity:.6}[hidden]{display:none!important}
 .btn.ghost{background:transparent;color:var(--gold2)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 form{display:grid;gap:14px;text-align:start}
@@ -144,10 +145,16 @@ footer .cz{font-size:15px}
    <textarea id="ucapan" name="ucapan" placeholder="Tuliskan doa terbaik untuk kedua mempelai"></textarea>
   </label>
   <div class="row" style="margin-top:4px">
-   <a class="btn" id="kirim" href="#" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>
+   <button class="btn" id="kirim" type="submit">Kirim konfirmasi</button>
   </div>
-  <p class="note" id="info" style="text-align:center">Konfirmasi dikirim ke WhatsApp +62 851-2386-2131</p>
+  <p class="note" id="info" style="text-align:center" aria-live="polite"></p>
  </form>
+ <div class="card" id="terima" hidden>
+  <h2>Matur nuwun</h2>
+  <p id="terimaTeks" style="margin:0">Konfirmasi Anda sudah kami terima.</p>
+  <p class="note"><button class="btn ghost" id="lagi" type="button">Isi untuk tamu lain</button></p>
+ </div>
+ <p class="note">Ada kendala? <a id="wa" href="https://wa.me/6285123862131" target="_blank" rel="noopener">Hubungi via WhatsApp</a></p>
 </section>
 
 <footer>
@@ -159,7 +166,6 @@ footer .cz{font-size:15px}
 <script>
 {
 const ACARA = new Date("2026-12-25T09:00:00+07:00");
-const WA = "6285123862131";
 const $ = i => document.getElementById(i);
 const pad = n => String(n).padStart(2, "0");
 const tick = () => {
@@ -176,18 +182,29 @@ $("cal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
  + "&dates=20261225T020000Z/20261225T060000Z"
  + "&location=" + encodeURIComponent("Hotel Niagara Jakarta");
 
-const pesan = () => {
- const nama = $("nama").value.trim() || "(nama belum diisi)";
- const t = `Konfirmasi kehadiran pernikahan Dawud & Mayrose\n\nNama: ${nama}\nKehadiran: ${$("hadir").value}\nJumlah tamu: ${$("jumlah").value}`
-  + ($("ucapan").value.trim() ? `\nUcapan: ${$("ucapan").value.trim()}` : "");
- $("kirim").href = `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-};
-$("form").addEventListener("input", pesan);
-$("form").addEventListener("submit", e => e.preventDefault());
-$("kirim").addEventListener("click", e => {
- if (!$("nama").value.trim()) { e.preventDefault(); $("nama").focus(); $("info").textContent = "Isi nama dulu ya, lalu tekan kirim."; }
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfsIRW2zA6SfDoYY2OTkt0rSUsUmBTMvVGvIh1RX_yKzPMyUA/formResponse";
+const F = { nama: "entry.1885227941", hadir: "entry.1584114521", jumlah: "entry.409633136", ucapan: "entry.952824660" };
+const form = $("form"), info = $("info"), btn = $("kirim");
+form.addEventListener("submit", async e => {
+ e.preventDefault();
+ const nama = $("nama").value.trim();
+ if (!nama) { info.textContent = "Isi nama dulu ya."; $("nama").focus(); return; }
+ const data = new URLSearchParams();
+ for (const k in F) data.append(F[k], $(k).value.trim());
+ btn.disabled = true; btn.textContent = "Mengirim…"; info.textContent = "";
+ try {
+  await fetch(FORM, { method: "POST", mode: "no-cors", body: data });
+  $("terimaTeks").textContent = $("hadir").value.startsWith("Mohon")
+   ? `Terima kasih, ${nama}. Doa Anda sangat berarti bagi kami.`
+   : `Terima kasih, ${nama}. Sampai jumpa di hari bahagia kami.`;
+  form.hidden = true; $("terima").hidden = false;
+  form.reset();
+ } catch {
+  info.textContent = "Gagal mengirim. Periksa koneksi lalu coba lagi, atau hubungi via WhatsApp di bawah.";
+ }
+ btn.disabled = false; btn.textContent = "Kirim konfirmasi";
 });
-pesan();
+$("lagi").addEventListener("click", () => { $("terima").hidden = true; form.hidden = false; $("nama").focus(); });
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
